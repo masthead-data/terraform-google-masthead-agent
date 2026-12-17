@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17
+
 ### Added
 
 - **Docs**: Customer-owned service account setup with Workload Identity Federation (`docs/workload-identity-federation.md`) for organizations that don't allow external identities in IAM policies
@@ -16,21 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Outputs**: `vpc_service_controls_yaml` with the VPC Service Controls rules as YAML in the API format (`ingressPolicies`, `egressPolicies`)
 - **Docs**: VPC Service Controls guide (`docs/vpc-service-controls.md`) showing how to print the rules with `terraform console`
 - **Docs**: Domain Restricted Sharing guide (`docs/domain-restricted-sharing.md`) with Masthead's Google Cloud customer ID and an example org policy override
-
 - **Example**: `quality_sa` in `examples/workload-identity-federation` for data scans, with no roles; you grant it read access to your metrics dataset when you set up data scans
 
 ### Changed
 
 - **Outputs**: `vpc_service_controls_config` skips a `masthead_service_accounts` entry that is `null`, so a disabled feature's service account can be omitted
 - **Outputs**: `vpc_service_controls_config` egress policy also skips a `null` `bigquery_sa`, and `reference_documentation` points to the module's VPC Service Controls guide
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [0.4.3] - 2026-08-14
 
@@ -259,7 +252,8 @@ module "masthead_agent" {
 - Dataform integration
 - Dataplex monitoring
 
-[Unreleased]: https://github.com/masthead-data/terraform-google-masthead-agent/compare/v0.4.3...HEAD
+[Unreleased]: https://github.com/masthead-data/terraform-google-masthead-agent/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/masthead-data/terraform-google-masthead-agent/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/masthead-data/terraform-google-masthead-agent/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/masthead-data/terraform-google-masthead-agent/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/masthead-data/terraform-google-masthead-agent/compare/v0.4.0...v0.4.1
