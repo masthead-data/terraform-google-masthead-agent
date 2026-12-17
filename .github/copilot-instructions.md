@@ -57,7 +57,7 @@ This is a Terraform module that deploys infrastructure for Masthead Data to moni
 ### Logging and Monitoring
 - Use descriptive filters for logging sinks
 - Include all relevant methodNames and resource types
-- Set reasonable retention periods (the logs subscription keeps unacknowledged messages for 7 days)
+- Set reasonable retention periods (e.g., 24 hours for Pub/Sub messages)
 - Configure expiration policies to prevent resource deletion
 - Use `message_retention_duration` and `ack_deadline_seconds` appropriately
 

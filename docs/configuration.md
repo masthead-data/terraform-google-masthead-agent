@@ -96,8 +96,8 @@ pii_redaction = {
         message.data = JSON.stringify(data);
         return message;
       } catch (e) {
-        // Fail closed: rethrow so Pub/Sub redelivers the message instead of sending it unredacted
-        throw e;
+        // Best effort: deliver the original message rather than lose the log
+        return message;
       }
     }
   JAVASCRIPT
@@ -109,9 +109,8 @@ pii_redaction = {
 - Disabled by default. The SMT is enabled only when `custom_code` is provided.
 - The UDF must export a function named `redactPii(message, metadata)` matching the [Pub/Sub SMT UDF signature](https://docs.cloud.google.com/pubsub/docs/smts/udfs-overview).
 - The transform runs on the **subscription** (`logs_subscription`), so log publishing to the topic is never blocked by UDF errors. Unredacted logs are stored in the topic's subscription backlog in your deployment project; Masthead receives only the transformed messages.
-- When the UDF throws an error, Pub/Sub doesn't deliver the message to Masthead and retries it until the UDF succeeds. Retries always run the UDF on the original message, never on a previously transformed one. Let errors propagate (as the template does) rather than returning the original message, which would send unredacted data to Masthead.
-- The subscription keeps undelivered messages for **7 days**. If the UDF still fails after that, the messages expire and those logs are permanently lost to Masthead.
-- To catch failures, alert on the subscription's `subscription/oldest_unacked_message_age` metric, or on `subscription/message_transform_latencies` with a non-OK `status`.
+- The template redacts on a best-effort basis: if redaction fails for a message, it returns the original message, so no logs are lost but that message reaches Masthead unredacted.
+- If your UDF throws an error instead, Pub/Sub doesn't deliver the message to Masthead and retries it, always on the original message. The subscription keeps undelivered messages for **24 hours**; after that they expire and those logs are permanently lost to Masthead. To catch failures, alert on the subscription's `subscription/oldest_unacked_message_age` metric, or on `subscription/message_transform_latencies` with a non-OK `status`.
 - To test a new version of the UDF, create a second subscription on the same topic with the new code, pull from it, and check the output before updating `pii_redaction.custom_code`. Delete the test subscription afterwards, since it receives a copy of every message.
 - Only applies to the BigQuery module. Other modules (Dataform, Dataplex) are unaffected.
 
