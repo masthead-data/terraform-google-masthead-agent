@@ -106,7 +106,7 @@ If your organization enforces `iam.allowedPolicyMemberDomains`, allow Masthead's
 
 ## VPC Service Controls
 
-If the monitored projects are inside a VPC Service Controls perimeter, add ingress and egress rules for Masthead. The `vpc_service_controls_config` output lists them; see [VPC Service Controls](docs/vpc-service-controls.md).
+If the monitored projects are inside a VPC Service Controls perimeter, add ingress and egress rules for Masthead. The `vpc_service_controls_yaml` output lists them; see [VPC Service Controls](docs/vpc-service-controls.md).
 
 ## Documentation
 
