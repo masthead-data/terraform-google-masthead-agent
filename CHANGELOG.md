@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Outputs**: `vpc_service_controls_config` skips a `masthead_service_accounts` entry that is `null`, so a disabled feature's service account can be omitted
 - **Outputs**: `vpc_service_controls_config` egress policy also skips a `null` `bigquery_sa`, and `reference_documentation` points to the module's VPC Service Controls guide
+- **PII redaction**: The message transform runs on the Masthead subscription instead of the topic, so a failing UDF no longer blocks log sinks from publishing. A UDF that throws an error makes Pub/Sub retry the message for up to 24 hours (the subscription retention). On upgrade, messages already in the subscription backlog were redacted on the topic and are redacted again on delivery, so make sure your UDF gives the same result when run twice
 
 ### Deprecated
 
