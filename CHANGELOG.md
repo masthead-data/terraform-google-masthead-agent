@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Docs**: Customer-owned service account setup with Workload Identity Federation (`docs/workload-identity-federation.md`) for organizations that don't allow external identities in IAM policies
 - **Example**: `examples/workload-identity-federation` module with the service account, workload identity pool and provider from the Workload Identity Federation guide, usable as `masthead-data/masthead-agent/google//examples/workload-identity-federation`
+- **Docs**: Retrospective logs export guide (`docs/retrospective-logs.md`) for `enable_privatelogviewer_role = false`, moved from the Masthead docs site
 - **Docs**: VPC Service Controls guide (`docs/vpc-service-controls.md`) with Terraform ingress and egress policy resources built from the `vpc_service_controls_config` output
 - **Docs**: Domain Restricted Sharing guide (`docs/domain-restricted-sharing.md`) with Masthead's Google Cloud customer ID and an example org policy override
 

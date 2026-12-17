@@ -114,6 +114,7 @@ If the monitored projects are inside a VPC Service Controls perimeter, add ingre
 - [Architecture](docs/architecture.md)
 - [Domain Restricted Sharing](docs/domain-restricted-sharing.md)
 - [VPC Service Controls](docs/vpc-service-controls.md)
+- [Retrospective logs export](docs/retrospective-logs.md) (when `enable_privatelogviewer_role = false`)
 - [Customer-owned service account with Workload Identity Federation](docs/workload-identity-federation.md)
 
 ## References
