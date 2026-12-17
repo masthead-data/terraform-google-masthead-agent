@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Outputs**: `vpc_service_controls_config` skips a `masthead_service_accounts` entry that is `null`, so a disabled feature's service account can be omitted
 - **Outputs**: `vpc_service_controls_config` egress policy also skips a `null` `bigquery_sa`, and `reference_documentation` points to the module's VPC Service Controls guide
+- **PII redaction**: The message transform runs on the Masthead subscription instead of the topic, so a failing UDF no longer blocks log sinks from publishing. Failed messages are retried until the UDF is fixed. On upgrade, messages already in the subscription backlog were redacted on the topic and are redacted again on delivery, so make sure your UDF gives the same result when run twice
+- **Pub/Sub**: The logs subscription keeps unacknowledged messages for 7 days instead of 24 hours, giving time to fix a failing UDF (or recover from a delivery outage) before messages expire
+- **Docs**: The PII redaction template rethrows errors instead of returning the unredacted message
 
 ### Deprecated
 

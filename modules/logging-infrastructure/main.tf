@@ -57,7 +57,7 @@ resource "google_pubsub_subscription" "logs_subscription" {
   project                    = var.pubsub_project_id
   name                       = var.subscription_name
   topic                      = google_pubsub_topic.logs_topic.id
-  message_retention_duration = "86400s" # 24 hours
+  message_retention_duration = "604800s" # 7 days, so messages survive a broken PII redaction UDF until it is fixed
   ack_deadline_seconds       = 60
 
   labels = local.common_labels
