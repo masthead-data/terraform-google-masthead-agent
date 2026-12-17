@@ -128,7 +128,7 @@ Pass your service account in place of the Masthead defaults:
 ```hcl
 module "masthead_agent" {
   source  = "masthead-data/masthead-agent/google"
-  version = ">=0.4.3"
+  version = ">=0.5.0"
 
   project_id = "project-1"
 
