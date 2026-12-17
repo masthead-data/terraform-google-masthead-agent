@@ -104,11 +104,16 @@ module "masthead_agent" {
 
 If your organization enforces `iam.allowedPolicyMemberDomains`, allow Masthead's Google Cloud customer ID `C02gzdy9v` before applying the module. See [Domain Restricted Sharing](docs/domain-restricted-sharing.md).
 
+## VPC Service Controls
+
+If the monitored projects are inside a VPC Service Controls perimeter, add ingress and egress rules for Masthead. The `vpc_service_controls_config` output lists them; see [VPC Service Controls](docs/vpc-service-controls.md).
+
 ## Documentation
 
 - [Configuration](docs/configuration.md)
 - [Architecture](docs/architecture.md)
 - [Domain Restricted Sharing](docs/domain-restricted-sharing.md)
+- [VPC Service Controls](docs/vpc-service-controls.md)
 - [Customer-owned service account with Workload Identity Federation](docs/workload-identity-federation.md)
 
 ## References

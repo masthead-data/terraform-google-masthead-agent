@@ -165,7 +165,9 @@ output "vpc_service_controls_config" {
     }
     egress_policies = {
       description = "Egress policies to allow Masthead to create BigQuery jobs in customer projects"
-      identities  = ["serviceAccount:${var.masthead_service_accounts.bigquery_sa}"]
+      identities = [
+        for sa in [var.masthead_service_accounts.bigquery_sa] : "serviceAccount:${sa}" if sa != null
+      ]
       target_projects = [
         "431544431936", # masthead-prod
         "136172083896", # masthead-prod-uk
@@ -177,6 +179,6 @@ output "vpc_service_controls_config" {
         }
       }
     }
-    reference_documentation = "https://cloud.google.com/vpc-service-controls/docs/supported-method-restrictions"
+    reference_documentation = "https://github.com/masthead-data/terraform-google-masthead-agent/blob/main/docs/vpc-service-controls.md"
   }
 }
