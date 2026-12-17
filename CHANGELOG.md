@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Docs**: Customer-owned service account setup with Workload Identity Federation (`docs/workload-identity-federation.md`) for organizations that don't allow external identities in IAM policies
 - **Example**: `examples/workload-identity-federation` module with the service account, workload identity pool and provider from the Workload Identity Federation guide, usable as `masthead-data/masthead-agent/google//examples/workload-identity-federation`
+- **Docs**: Retrospective logs export guide (`docs/retrospective-logs.md`) for `enable_privatelogviewer_role = false`, moved from the Masthead docs site
+- **Outputs**: `vpc_service_controls_yaml` with the VPC Service Controls rules as YAML in the API format (`ingressPolicies`, `egressPolicies`)
+- **Docs**: VPC Service Controls guide (`docs/vpc-service-controls.md`) showing how to print the rules with `terraform console`
 - **Docs**: Domain Restricted Sharing guide (`docs/domain-restricted-sharing.md`) with Masthead's Google Cloud customer ID and an example org policy override
 
 - **Example**: `quality_sa` in `examples/workload-identity-federation` for data scans, with no roles; you grant it read access to your metrics dataset when you set up data scans
@@ -19,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Outputs**: `vpc_service_controls_config` skips a `masthead_service_accounts` entry that is `null`, so a disabled feature's service account can be omitted
+- **Outputs**: `vpc_service_controls_config` egress policy also skips a `null` `bigquery_sa`, and `reference_documentation` points to the module's VPC Service Controls guide
 
 ### Deprecated
 
