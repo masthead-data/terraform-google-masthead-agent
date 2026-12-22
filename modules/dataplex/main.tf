@@ -36,12 +36,14 @@ EOT
   # Determine roles based on editing permissions
   dataplex_roles = var.enable_datascan_editing ? toset([
     "roles/dataplex.dataProductsViewer",
+    "roles/dataplex.dataDomainViewer",
     "roles/dataplex.dataScanDataViewer",
     "roles/dataplex.dataScanEditor",
     "roles/dataplex.storageDataReader",
     "roles/bigquery.jobUser"
     ]) : toset([
     "roles/dataplex.dataProductsViewer",
+    "roles/dataplex.dataDomainViewer",
     "roles/dataplex.dataScanDataViewer"
   ])
 }
