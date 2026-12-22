@@ -9,6 +9,7 @@ This module sets up the necessary infrastructure for Masthead Data to monitor Da
 - **Cloud Logging Sink**: Routes Dataplex audit logs to Pub/Sub
 - **IAM Bindings**: Grants the following predefined roles to Masthead service accounts:
   - `roles/dataplex.dataProductsViewer` — View Dataplex data products
+  - `roles/dataplex.dataDomainViewer` — View Dataplex data domains and their bindings
   - `roles/dataplex.dataScanDataViewer` — View data scan results and profiles
   - `roles/dataplex.dataScanEditor` — Create and manage data scans _(only when `enable_datascan_editing = true`)_
   - `roles/dataplex.storageDataReader` — Read underlying Cloud Storage data for datascan execution _(only when `enable_datascan_editing = true`)_

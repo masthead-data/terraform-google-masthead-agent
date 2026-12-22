@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Dataplex IAM**: `roles/dataplex.dataDomainViewer` for the Dataplex service account, so Masthead can sync Dataplex data domains and their bindings to data products, datasets and tables. Metadata only, no data access
+
 ## [0.5.0] - 2026-12-20
 
 ### Added
