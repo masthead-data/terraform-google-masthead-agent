@@ -157,9 +157,11 @@ The check ([`projects.testIamPermissions`](https://cloud.google.com/resource-man
 | Access | Roles | Granted by the module |
 |---|---|---|
 | View scans (required) | `roles/dataplex.dataScanDataViewer` | By default |
-| Edit scans (optional) | `roles/dataplex.dataScanEditor` and `roles/bigquery.jobUser` | With `enable_datascan_editing = true` |
+| Edit scans (optional) | `roles/dataplex.dataScanEditor`, `roles/bigquery.jobUser` and `roles/dataplex.storageDataReader` | With `enable_datascan_editing = true` |
 
-`enable_datascan_editing = true` also grants `roles/dataplex.storageDataReader`, which includes read access to table data. The check doesn't cover this role.
+`roles/dataplex.storageDataReader` includes read access to table data. Google Cloud requires that access (`bigquery.tables.get` and `bigquery.tables.getData`) from the account that creates or edits a scan. Running and deleting scans works without it, and the scan itself reads the table as the Dataplex service agent of your project.
+
+To limit the access to some datasets or tables, leave the flag out. Grant `roles/dataplex.dataScanEditor` and `roles/bigquery.jobUser` on the project and `roles/bigquery.dataViewer` on those datasets or tables. The check looks at the whole project, so Masthead then still shows the access to tables as not granted.
 
 While the API is off, Masthead can't check the permissions and shows **Permissions unknown** for the project on the Dataplex integration page. This doesn't block anything in Masthead: Google Cloud still decides which actions on scans your service account can do.
 

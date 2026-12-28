@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Docs**: Workload Identity Federation guide covers the Cloud Resource Manager API in the job project, which Masthead needs to check its Dataplex permissions
+- **Docs**: Workload Identity Federation guide covers the Cloud Resource Manager API in the job project, which Masthead needs to check its Dataplex permissions, and explains why editing data scans needs read access to the scanned tables
 
 ## [0.5.0] - 2026-12-20
 
