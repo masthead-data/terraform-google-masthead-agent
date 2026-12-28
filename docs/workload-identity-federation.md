@@ -140,6 +140,29 @@ The module grants the same roles as in the default setup, now to your service ac
 
 If the module is already deployed with the default Masthead service accounts, this change removes their grants. Apply it after Masthead confirms step 2, so monitoring continues without a gap.
 
+### 4. Enable the Cloud Resource Manager API in the job project
+
+Skip this step if you don't use Dataplex, or if you didn't agree on a job project with Masthead. A job project is a project of yours where Masthead runs its BigQuery jobs. Masthead's check of its Dataplex permissions counts against the quota of that project, so the API that it calls must be enabled there.
+
+```hcl
+resource "google_project_service" "job_project_resource_manager" {
+  project            = "job-project"
+  service            = "cloudresourcemanager.googleapis.com"
+  disable_on_destroy = false
+}
+```
+
+The check ([`projects.testIamPermissions`](https://cloud.google.com/resource-manager/reference/rest/v3/projects/testIamPermissions)) reads which of these permissions your `dataplex_sa` account has in each connected project. It doesn't change any access:
+
+| Access | Roles | Granted by the module |
+|---|---|---|
+| View scans (required) | `roles/dataplex.dataScanDataViewer` | By default |
+| Edit scans (optional) | `roles/dataplex.dataScanEditor` and `roles/bigquery.jobUser` | With `enable_datascan_editing = true` |
+
+`enable_datascan_editing = true` also grants `roles/dataplex.storageDataReader`, which includes read access to table data. The check doesn't cover this role.
+
+While the API is off, Masthead can't check the permissions and shows **Permissions unknown** for the project on the Dataplex integration page. This doesn't block anything in Masthead: Google Cloud still decides which actions on scans your service account can do.
+
 ## Separate service accounts
 
 To give each Masthead service account only the roles it needs, create one service account per Masthead identity. Replace `google_service_account.masthead`, `google_service_account_iam_member.masthead_workload_user` and the `masthead_service_accounts` local from step 1 with:
